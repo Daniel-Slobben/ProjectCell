@@ -1,5 +1,5 @@
 cells:
-  targetspeed: '100'
+  targetspeed: '500'
   allowed-origins: '*'
   cycle:
     type: ANY

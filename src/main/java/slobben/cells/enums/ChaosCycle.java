@@ -20,9 +20,13 @@ public enum ChaosCycle {
             GROWTH_PATTERN, new Hit(8, 1000, 5000),
             SPACESHIP, new Hit(8, 1000, 5000),
             DIAGONAL_LINES, new Hit(3, 1000, 5000))),
-    BIG_SQUARE(1, 0, Map.of(
-            SQUARE, new Hit(1, 60000, 70000))
-    );
+    GIANTS(10, 300, Map.of(
+            SQUARE, new Hit(3, 20000, 30000),
+            LETTUCE, new Hit(3, 10000, 20000),
+            GROWTH_PATTERN, new Hit(8, 2000, 5000),
+            DIAGONAL_LETTUCE, new Hit(3, 10000, 20000),
+            SPACESHIP, new Hit(8, 5000, 20000),
+            DIAGONAL_LINES, new Hit(3, 5000, 20000)));
 
     public final int hitsAtStart;
     public final int ticksBetweenNewHits;

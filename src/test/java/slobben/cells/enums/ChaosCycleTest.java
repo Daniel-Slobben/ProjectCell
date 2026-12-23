@@ -9,20 +9,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ChaosCycleTest {
 
     @Test
-    void picksOnlyTypesOfTheCycleWithinTheirSizes() {
-        // prepare
-        Random random = new Random(42);
-
-        // execute and verify
-        for (int i = 0; i < 1000; i++) {
-            ChaosType type = ChaosCycle.BIG_SQUARE.getRandomType(random);
-            int size = ChaosCycle.BIG_SQUARE.getRandomSize(type, random);
-            assertThat(type).isEqualTo(ChaosType.SQUARE);
-            assertThat(size).isBetween(60000, 70000);
-        }
-    }
-
-    @Test
     void picksTypesByTheirWeight() {
         // prepare
         Random random = new Random(42);

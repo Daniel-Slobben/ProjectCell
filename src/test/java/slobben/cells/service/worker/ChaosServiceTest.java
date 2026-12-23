@@ -58,18 +58,6 @@ class ChaosServiceTest {
     }
 
     @Test
-    void aCycleWithoutIntervalOnlyHasItsHitsAtStart() {
-        // prepare
-        ReflectionTestUtils.setField(chaosService, "preferredCycle", "BIG_SQUARE");
-
-        // execute
-        tick(1000);
-
-        // verify
-        assertThat(chaosHits).hasSize(ChaosCycle.BIG_SQUARE.hitsAtStart);
-    }
-
-    @Test
     void stopsSpawningAtTheBlockLimit() {
         // prepare
         tick(1);
