@@ -66,10 +66,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer, Channe
     public Message<?> preSend(Message<?> message, MessageChannel channel) {
         StompHeaderAccessor stomp = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
         if (stomp == null || stomp.getCommand() == null) return message;
+        long[] heartbeat = stomp.getHeartbeat();
+        var attributes = stomp.getSessionAttributes();
         boolean allowed = switch (stomp.getCommand()) {
-            case CONNECT, STOMP -> stomp.getHeartbeat()[0] > 0 && stomp.getHeartbeat()[0] <= HEARTBEAT[1];
+            case CONNECT, STOMP ->
+                    heartbeat != null && heartbeat.length > 0 && heartbeat[0] > 0 && heartbeat[0] <= HEARTBEAT[1];
             case SUBSCRIBE -> "/user/queue/blocks".equals(stomp.getDestination())
-                    && stomp.getSessionAttributes().putIfAbsent("subscribed", true) == null;
+                    && attributes != null && attributes.putIfAbsent("subscribed", true) == null;
             case SEND -> "/client-update".equals(stomp.getDestination());
             case UNSUBSCRIBE, DISCONNECT -> true;
             default -> false;

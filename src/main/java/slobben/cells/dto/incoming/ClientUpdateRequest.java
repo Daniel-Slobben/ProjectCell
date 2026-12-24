@@ -17,6 +17,10 @@ public record ClientUpdateRequest(int minX, int maxX, int minY, int maxY, Boolea
     }
 
     public long blockCount() {
-        return ((long) maxX - minX + 1) * ((long) maxY - minY + 1);
+        try {
+            return Math.multiplyExact((long) maxX - minX + 1, (long) maxY - minY + 1);
+        } catch (ArithmeticException e) {
+            return Long.MAX_VALUE;
+        }
     }
 }
